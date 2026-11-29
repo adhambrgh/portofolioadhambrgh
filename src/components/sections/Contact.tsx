@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -42,82 +42,132 @@ const contactLinks = [
   },
 ];
 
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
+};
+
 export function Contact() {
+  const reduced = useReducedMotion();
+
   return (
     <section
       id="contact"
-      className="section-padding bg-card"
+      className="section-padding bg-background"
       aria-labelledby="contact-heading"
     >
       <div className="container-wide">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-center"
+          className="grid gap-12 border-t border-border pt-12 md:pt-16 lg:grid-cols-12 lg:gap-16"
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
         >
-          <SectionHeader
-            label="GET IN TOUCH"
-            id="contact"
-            heading="Have something in mind? Let&apos;s create it."
-            className="mb-12"
-          />
+          {/* kiri: pernyataan editorial */}
+          <div className="lg:col-span-7">
+            <motion.p variants={item} className="section-label">
+              GET IN TOUCH
+            </motion.p>
 
-          <div className="grid sm:grid-cols-3 gap-6 mb-12" role="list" aria-label="Contact methods">
-            {contactLinks.map((contact, index) => (
-              <motion.article
-                key={contact.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 + index * 0.1 }}
-                className="group p-6 bg-background border border-border hover:border-border-hover transition-colors"
-                role="listitem"
+            <motion.h2
+              variants={item}
+              id="contact-heading"
+              className="mt-5 font-serif text-balance font-medium leading-[1.15] text-foreground"
+              style={{ fontSize: "clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem)" }}
+            >
+              Have something in mind? Let&apos;s create it.
+            </motion.h2>
+
+            <motion.p
+              variants={item}
+              className="mt-6 max-w-md text-secondary leading-relaxed"
+            >
+              I&apos;m open to freelance work, collaborations, and conversations
+              about building thoughtful digital products.
+            </motion.p>
+
+            <motion.div variants={item} className="mt-10">
+              <a
+                href="mailto:adham.baarigh@example.com?subject=Project Inquiry&body=Hi Adham,%0D%0A%0D%0AI'd like to discuss a project with you...%0D%0A%0D%0ABest regards,"
+                className="group inline-flex items-center gap-3 font-sans text-base font-medium text-foreground transition-colors hover:text-accent focus-ring"
               >
-                <div className="text-accent mb-4" aria-hidden="true">
-                  {contact.icon}
-                </div>
-                <h3 className="font-sans font-medium text-lg text-foreground mb-1">
-                  {contact.label}
-                </h3>
-                <p className="text-sm text-secondary mb-4">{contact.description}</p>
+                <span className="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-accent">
+                  Start a conversation
+                </span>
+                <svg
+                  className="size-4 transition-transform duration-base ease-out group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </motion.div>
+
+            <motion.p variants={item} className="mt-8 text-sm text-muted">
+              I typically respond within 24–48 hours.
+            </motion.p>
+          </div>
+
+          {/* kanan: daftar kontak sebagai baris editorial */}
+          <motion.ul
+            variants={container}
+            role="list"
+            aria-label="Contact methods"
+            className="border-t border-border lg:col-span-5 lg:self-end lg:border-t-0"
+          >
+            {contactLinks.map((contact, index) => (
+              <motion.li key={contact.label} variants={item} className="border-b border-border">
                 <a
                   href={contact.href}
                   target={contact.external ? "_blank" : undefined}
                   rel={contact.external ? "noopener noreferrer" : undefined}
-                  className="text-sm font-medium text-accent hover:text-accent-hover transition-colors hover-underline inline-flex items-center gap-1"
+                  className="group flex items-center justify-between gap-6 py-6 transition-colors focus-ring"
                   aria-label={`${contact.label}${contact.external ? " (opens in new tab)" : ""}`}
                 >
-                  Get in touch
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  <span className="flex min-w-0 items-center gap-4">
+                    <span aria-hidden="true" className="shrink-0 text-secondary transition-colors group-hover:text-accent">
+                      {contact.icon}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-sans text-xs tabular-nums text-muted"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-sans text-lg font-medium text-foreground transition-colors group-hover:text-accent">
+                        {contact.label}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-secondary">
+                        {contact.description}
+                      </span>
+                    </span>
+                  </span>
+
+                  <svg
+                    className={cn(
+                      "size-5 shrink-0 text-secondary transition-all duration-base ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
+                    )}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17 17 7M17 7H8m9 0v9" />
                   </svg>
                 </a>
-              </motion.article>
+              </motion.li>
             ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.4 }}
-          >
-            <a
-              href="mailto:adham.baarigh@example.com?subject=Project Inquiry&body=Hi Adham,%0D%0A%0D%0AI'd like to discuss a project with you...%0D%0A%0D%0ABest regards,"
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold bg-foreground text-background hover:opacity-90 active:opacity-80 transition-colors focus-ring rounded-none"
-            >
-              Start a Conversation
-            </a>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: 0.5 }}
-            className="mt-8 text-sm text-muted"
-          >
-            I typically respond within 24–48 hours.
-          </motion.p>
+          </motion.ul>
         </motion.div>
       </div>
     </section>

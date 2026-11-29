@@ -1,16 +1,29 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
-/** Foto potret dengan latar blob organik, memakai warna tema (bukan warna referensi). */
+/** Foto potret dengan latar blob organik + floating animation. */
 export function AboutPortrait({ src, alt }: { src: string; alt: string }) {
+  const reduced = useReducedMotion();
+
+  const floatPhoto = reduced ? {} : { y: [0, -12, 0] };
+  const floatBlobLarge = reduced ? {} : { y: [0, 8, 0], x: [0, -4, 0] };
+  const floatBlobSmall = reduced ? {} : { y: [0, -6, 0], x: [0, 3, 0] };
+
+  const transitionPhoto = { duration: 4, ease: "easeInOut", repeat: Infinity };
+  const transitionBlobLarge = { duration: 6, ease: "easeInOut", repeat: Infinity };
+  const transitionBlobSmall = { duration: 5, ease: "easeInOut", repeat: Infinity };
+
   return (
     <div className="relative isolate mx-auto w-full max-w-2xl">
-      <svg
+      <motion.svg
         aria-hidden="true"
         className="absolute inset-0 -z-10 h-full w-full"
         viewBox="0 0 400 500"
         preserveAspectRatio="xMidYMid slice"
+        animate={floatBlobLarge}
+        transition={transitionBlobLarge}
       >
         {/* blob besar kiri-bawah */}
         <path
@@ -18,16 +31,26 @@ export function AboutPortrait({ src, alt }: { src: string; alt: string }) {
           fill="#E8EAF2"
         />
         {/* blob kecil kanan-atas */}
-        <path
+        <motion.path
           d="M292 108c26-8 56 12 62 40s-8 58-32 66-52-6-60-30 -4-68 30-76Z"
           fill="#7886A8"
-          opacity="0.18"
+          opacity={0.18}
+          animate={floatBlobSmall}
+          transition={transitionBlobSmall}
         />
-      </svg>
+      </motion.svg>
 
-      <div className="relative aspect-square w-full overflow-hidden rounded-[46%_54%_48%_52%/50%_44%_56%_50%]">
+      <motion.div
+        className="relative aspect-[3/4] w-full overflow-hidden rounded-t-lg"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
+        }}
+        animate={floatPhoto}
+        transition={transitionPhoto}
+      >
         <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 95vw, 672px" className="object-cover" />
-      </div>
+      </motion.div>
     </div>
   );
 }

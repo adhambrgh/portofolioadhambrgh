@@ -16,6 +16,7 @@ export interface Project {
   techStack: string[];
   repoUrl: string;
   liveUrl?: string;
+  image?: string;
   featured: boolean;
   order: number;
 }
