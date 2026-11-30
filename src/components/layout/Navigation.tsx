@@ -93,24 +93,37 @@ export function Navigation() {
       {isMobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden fixed inset-0 z-50 bg-background/98 backdrop-blur-sm flex flex-col items-center justify-center gap-8 animate-fade-in"
+          className="md:hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-background/98 backdrop-blur-sm flex flex-col gap-8 p-8 animate-fade-in"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile menu"
         >
-          <div className="container-wide w-full flex flex-col items-center justify-center gap-8">
+          <div className="flex justify-between items-start">
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-foreground hover:text-accent transition-colors focus-ring"
+              aria-label="Close menu"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <nav className="flex flex-col gap-4" role="navigation" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="font-sans font-medium text-2xl text-foreground hover:text-accent transition-colors"
+                className="flex items-center justify-between px-4 py-3 font-sans font-medium text-lg text-foreground bg-background/80 hover:bg-accent-light hover:text-accent transition-colors rounded-xl border border-transparent hover:border-border"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item.label}
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </Link>
             ))}
-            <AvailabilityBadge />
-          </div>
+          </nav>
         </div>
       )}
     </header>
