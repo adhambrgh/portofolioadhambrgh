@@ -6,6 +6,7 @@
   :root {
     --font-sans: "Poppins", system-ui, sans-serif;
     --font-serif: var(--font-sans);
+    --accent-light: #C3CAD9;
   }
 
   html {
