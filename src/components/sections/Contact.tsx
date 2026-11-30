@@ -94,7 +94,7 @@ export function Contact() {
 
             <motion.div variants={item} className="mt-10">
               <a
-                href="mailto:adham.baarigh@example.com?subject=Project Inquiry&body=Hi Adham,%0D%0A%0D%0AI'd like to discuss a project with you...%0D%0A%0D%0ABest regards,"
+                href="#comments"
                 className="group inline-flex items-center gap-3 font-sans text-base font-medium text-foreground transition-colors hover:text-accent focus-ring"
               >
                 <span className="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-accent">
