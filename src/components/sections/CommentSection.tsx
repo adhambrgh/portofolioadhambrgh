@@ -11,6 +11,17 @@ const initials = (name: string) =>
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
+/** Response bisa kosong saat API crash; jangan sampai throw SyntaxError. */
+async function readJson(res: Response): Promise<Record<string, unknown>> {
+  const body = await res.text();
+  if (!body) return {};
+  try {
+    return JSON.parse(body);
+  } catch {
+    return {};
+  }
+}
+
 export function CommentSection() {
   const [author, setAuthor] = useState("");
   const [text, setText] = useState("");
@@ -21,8 +32,11 @@ export function CommentSection() {
 
   useEffect(() => {
     fetch("/api/comments")
-      .then((r) => r.json())
-      .then((d) => Array.isArray(d) && setComments(d))
+      .then(readJson)
+      .then((d) => {
+        if (Array.isArray(d)) setComments(d as CommentRow[]);
+        else setError(typeof d.error === "string" ? d.error : "Gagal memuat komentar.");
+      })
       .catch(() => setError("Gagal memuat komentar."));
   }, []);
 
@@ -37,9 +51,9 @@ export function CommentSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ author, text, parent_id: replyTo?.id ?? null }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Gagal mengirim.");
-      setComments((prev) => [data, ...prev]);
+      const data = await readJson(res);
+      if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Gagal mengirim.");
+      setComments((prev) => [data as unknown as CommentRow, ...prev]);
       setText("");
       setReplyTo(null);
     } catch (err) {
