@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Trash2, MessageSquare, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
-import { getServerSupabase } from "@/lib/supabase/server";
 
 interface CommentRow {
   id: string;
@@ -13,16 +12,11 @@ interface CommentRow {
 }
 
 export default async function AdminCommentsPage() {
-  const supabase = getServerSupabase();
-
-  const { data: comments, error } = await supabase
-    .from("comments")
-    .select("id, author, text, created_at, parent_id, likes")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    return <div className="text-destructive">Gagal memuat: {error.message}</div>;
-  }
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/comments`, {
+    cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+  });
+  const comments = res.ok ? (await res.json()) as CommentRow[] : [];
 
   const roots = (comments || []).filter((c) => !c.parent_id);
   const repliesByParent = (comments || []).reduce((acc, c) => {
@@ -135,8 +129,7 @@ function CommentRow({
 function DeleteButton({ commentId }: { commentId: string }) {
   return (
     <form action={async () => {
-      const supabase = getServerSupabase();
-      await supabase.from("comments").delete().eq("id", commentId);
+      await fetch(`/api/comments/${commentId}`, { method: "DELETE" });
     }}>
       <button
         type="submit"
