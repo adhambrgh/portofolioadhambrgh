@@ -19,8 +19,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!user) redirect("/admin/login");
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
-      <aside className="hidden w-60 shrink-0 flex-col h-full border-r border-border bg-card lg:flex">
+    <div className="flex min-h-screen bg-background">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card lg:flex">
         <Link href="/admin" className="flex items-center gap-3 border-b border-border px-6 py-5">
           <span className="flex size-8 items-center justify-center bg-foreground text-background text-xs font-semibold">
             AB
@@ -47,12 +47,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col h-full overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-border bg-card px-6 py-4 lg:hidden">
           <span className="text-sm font-medium text-foreground">Admin</span>
           <AdminSignOut />
         </header>
-        <main className="flex-1 overflow-y-auto p-6 sm:p-10">{children}</main>
+        <main className="flex-1 p-6 sm:p-10">{children}</main>
       </div>
     </div>
   );
