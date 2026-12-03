@@ -51,3 +51,6 @@ graphify-out/
 references/
 *.log
 shot-*.png
+
+.vercel
+.env*
