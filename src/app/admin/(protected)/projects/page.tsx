@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { toProject, type ProjectRow } from "@/lib/projects";
+import { listCategoriesAdmin } from "@/lib/categories";
 import { ProjectManager } from "@/components/admin/ProjectManager";
 
 const IMAGE_EXT = /\.(svg|png|jpe?g|webp|avif|gif)$/i;
@@ -25,5 +26,7 @@ export default async function AdminProjectsPage() {
     .sort()
     .map((f) => `/images/projects/${f}`);
 
-  return <ProjectManager projects={(data as ProjectRow[]).map(toProject)} images={images} />;
+  const categories = await listCategoriesAdmin();
+
+  return <ProjectManager projects={(data as ProjectRow[]).map(toProject)} images={images} categories={categories} />;
 }
