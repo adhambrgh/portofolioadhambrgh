@@ -1,7 +1,8 @@
 import { Suspense } from "react";
-import { Trash2, MessageSquare, ChevronRight } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { format } from "date-fns";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { DeleteCommentButton } from "@/components/admin/DeleteCommentButton";
 
 interface CommentRow {
   id: string;
@@ -85,11 +86,9 @@ function CommentRow({
 }) {
   const repliesHtml = replies.length > 0 ? (
     <Suspense fallback={null}>
-      <tbody>
-        {replies.map((r) => (
-          <CommentRow key={r.id} comment={r} replies={[]} depth={depth + 1} />
-        ))}
-      </tbody>
+      {replies.map((r) => (
+        <CommentRow key={r.id} comment={r} replies={[]} depth={depth + 1} />
+      ))}
     </Suspense>
   ) : null;
 
@@ -133,19 +132,5 @@ function CommentRow({
 }
 
 function DeleteButton({ commentId }: { commentId: string }) {
-  return (
-    <form action={async () => {
-      "use server";
-      const supabase = getServerSupabase();
-      await supabase.from("comments").delete().eq("id", commentId);
-    }}>
-      <button
-        type="submit"
-        className="inline-flex items-center justify-center size-8 text-muted hover:text-destructive hover:bg-destructive/10 rounded transition-colors focus-ring"
-        aria-label="Hapus komentar"
-      >
-        <Trash2 size={16} strokeWidth={1.75} />
-      </button>
-    </form>
-  );
+  return <DeleteCommentButton commentId={commentId} />;
 }
