@@ -183,48 +183,6 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Kalender aktivitas */}
-      <div className="w-fit">
-        <Card title="Kalender Aktivitas" subtitle="Intensitas komentar per hari">
-          <div className="w-fit rounded border border-border p-2">
-            <div className="grid w-fit auto-rows-6 gap-1.5 grid-cols-7">
-              {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => (
-                <div key={d} className="size-6 text-center text-[10px] font-medium leading-6 text-muted">
-                  {d}
-                </div>
-              ))}
-              {(() => {
-                const empty: (typeof chartData)[number][] = Array.from({ length: days[0].getDay() });
-                return [...empty, ...chartData].map((d, i) =>
-                  d ? (
-                    <div
-                      key={d.date}
-                      className="size-6 flex items-center justify-center text-[10px] font-medium rounded bg-muted/40 transition-colors cursor-default"
-                      style={
-                        d.count > 0
-                          ? {
-                              backgroundColor:
-                                "rgba(120, 134, 168, " +
-                                (0.15 + Math.min(d.count / maxCount, 1) * 0.6) +
-                                ")",
-                              color: "#7886A8",
-                            }
-                          : { color: "#9E9D96" }
-                      }
-                      title={`${d.date}: ${d.count} komentar`}
-                    >
-                      {format(parseISO(d.date), "d")}
-                    </div>
-                  ) : (
-                    <div key={`empty-${i}`} className="size-6" />
-                  )
-                );
-              })()}
-            </div>
-          </div>
-        </Card>
-      </div>
-
       {/* Statistik proyek */}
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <Card title="Proyek Terpopuler" subtitle="Diurutkan dari jumlah klik link proyek">
