@@ -8,8 +8,6 @@ import type { Project } from "@/types";
 import { createProject, deleteProject, updateProject, uploadProjectImage } from "@/app/admin/(protected)/projects/actions";
 import { formatProjectCategory } from "@/lib/utils";
 
-const CATEGORIES: Project["category"][] = ["web", "mobile", "fullstack", "experiment"];
-
 interface FormState {
   id: string;
   name: string;
@@ -68,7 +66,7 @@ function toPayload(form: FormState) {
 
 const PAGE_SIZE = 8;
 
-export function ProjectManager({ projects, images }: { projects: Project[]; images: string[] }) {
+export function ProjectManager({ projects, images, categories }: { projects: Project[]; images: string[]; categories: { slug: string; name: string; color: string }[] }) {
   const router = useRouter();
   const [form, setForm] = useState<FormState | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -137,7 +135,6 @@ export function ProjectManager({ projects, images }: { projects: Project[]; imag
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="section-label mb-3">ADMIN / KONTEN</p>
           <h1 className="font-sans text-3xl font-semibold tracking-tight text-foreground">
             Proyek
           </h1>
@@ -205,8 +202,8 @@ export function ProjectManager({ projects, images }: { projects: Project[]; imag
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value as Project["category"] })}
               >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{formatProjectCategory(c)}</option>
+                {categories.map((c) => (
+                  <option key={c.slug} value={c.slug}>{c.name}</option>
                 ))}
               </select>
             </div>
@@ -280,18 +277,19 @@ export function ProjectManager({ projects, images }: { projects: Project[]; imag
                       <option value={form.image}>{form.image}</option>
                     )}
                   </select>
-                  {form.image && (
-                    <div className="relative size-16 shrink-0 overflow-hidden border border-border bg-muted/20">
-                      <Image
-                        src={form.image}
-                        alt="Pratinjau gambar proyek"
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
                 </div>
+
+                {form.image && (
+                  <div className="relative size-32 shrink-0 overflow-hidden border border-border bg-muted/20">
+                    <Image
+                      src={form.image}
+                      alt="Pratinjau gambar proyek"
+                      fill
+                      sizes="128px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
 
                 <div className="border-t border-border pt-3">
                   <label className={label} htmlFor="project-image-upload">Atau upload dari komputer</label>
@@ -415,9 +413,6 @@ export function ProjectManager({ projects, images }: { projects: Project[]; imag
 
       {projects.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-secondary">
-          <p>
-            Menampilkan {start + 1}–{Math.min(start + PAGE_SIZE, projects.length)} dari {projects.length}
-          </p>
           <div className="flex items-center gap-2">
             <button
               type="button"

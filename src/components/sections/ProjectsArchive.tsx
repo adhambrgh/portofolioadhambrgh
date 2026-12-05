@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,15 +10,7 @@ import { formatProjectCategory, cn } from "@/lib/utils";
 import { trackProjectView } from "@/lib/track";
 import type { Project } from "@/types";
 
-const FILTERS = ["All", "Web", "Mobile", "Full Stack", "Experiment"] as const;
-type Filter = (typeof FILTERS)[number];
-
-const categoryMap: Record<Exclude<Filter, "All">, string> = {
-  Web: "web",
-  Mobile: "mobile",
-  "Full Stack": "fullstack",
-  Experiment: "experiment",
-};
+type Filter = "All" | string;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -37,13 +29,26 @@ const itemVariants = {
   },
 };
 
+interface Category {
+  slug: string;
+  name: string;
+  color: string;
+}
+
 export function ProjectsArchive({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    // Ambil kategori unik dari proyek
+    const unique = Array.from(new Set(projects.map((p) => p.category)));
+    setCategories(unique.map((slug) => ({ slug, name: formatProjectCategory(slug), color: "#7886A8" })));
+  }, [projects]);
 
   const visible =
     filter === "All"
       ? projects
-      : projects.filter((p) => p.category === categoryMap[filter]);
+      : projects.filter((p) => p.category === filter);
 
   return (
     <section className="section-padding pt-32 md:pt-36 bg-background">
@@ -56,20 +61,33 @@ export function ProjectsArchive({ projects }: { projects: Project[] }) {
 
         {/* filter kategori */}
         <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {FILTERS.map((f) => (
+          <button
+            type="button"
+            onClick={() => setFilter("All")}
+            aria-pressed={filter === "All"}
+            className={cn(
+              "font-sans text-sm font-medium px-4 py-2 rounded-full border transition-all duration-base focus-ring",
+              filter === "All"
+                ? "bg-foreground text-background border-foreground"
+                : "text-secondary border-border hover:border-border-hover hover:text-foreground"
+            )}
+          >
+            Semua
+          </button>
+          {categories.map((c) => (
             <button
-              key={f}
+              key={c.slug}
               type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
+              onClick={() => setFilter(c.slug)}
+              aria-pressed={filter === c.slug}
               className={cn(
                 "font-sans text-sm font-medium px-4 py-2 rounded-full border transition-all duration-base focus-ring",
-                filter === f
+                filter === c.slug
                   ? "bg-foreground text-background border-foreground"
                   : "text-secondary border-border hover:border-border-hover hover:text-foreground"
               )}
             >
-              {f}
+              {c.name}
             </button>
           ))}
         </div>
