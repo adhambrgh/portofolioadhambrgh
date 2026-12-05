@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { featuredProjects } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardContent, CardFooter } from "@/components/ui/Card";
 import { TechTagList } from "@/components/ui/TechTag";
 import { formatProjectCategory } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { trackProjectView } from "@/lib/track";
 import type { Project } from "@/types";
 
 const containerVariants = {
@@ -79,6 +79,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackProjectView(project.id)}
             className="flex items-center gap-1.5 font-sans text-xs font-medium text-secondary hover:text-accent transition-colors focus-ring"
             aria-label={`View ${project.name} repository on GitHub`}
           >
@@ -93,6 +94,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackProjectView(project.id)}
               className="flex items-center gap-1.5 font-sans text-xs font-medium text-secondary hover:text-accent transition-colors focus-ring"
               aria-label={`View ${project.name} live demo`}
             >
@@ -108,7 +110,9 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
   );
 }
 
-export function SelectedWorks() {
+export function SelectedWorks({ projects }: { projects: Project[] }) {
+  const [lead, ...rest] = projects;
+
   return (
     <section
       id="selected-works"
@@ -122,25 +126,34 @@ export function SelectedWorks() {
           heading="Some things I&apos;ve built."
         />
 
-        {/* asimetris: satu proyek unggulan besar, sisanya lebih kecil */}
-        <motion.div
-          className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-12"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          role="list"
-          aria-label="Featured projects"
-        >
-          <div className="md:col-span-2 lg:col-span-7">
-            <ProjectCard project={featuredProjects[0]} featured />
-          </div>
+        {lead ? (
+          <>
+            {/* asimetris: satu proyek unggulan besar, sisanya lebih kecil */}
+            <motion.div
+              className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-12"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              role="list"
+              aria-label="Featured projects"
+            >
+              <div className="md:col-span-2 lg:col-span-7">
+                <ProjectCard project={lead} featured />
+              </div>
 
-          <div className="flex flex-col gap-6 md:gap-8 lg:col-span-5">
-            <ProjectCard project={featuredProjects[1]} featured={false} />
-            <ProjectCard project={featuredProjects[2]} featured={false} />
-          </div>
-        </motion.div>
+              {rest.length > 0 && (
+                <div className="flex flex-col gap-6 md:gap-8 lg:col-span-5">
+                  {rest.slice(0, 2).map((project) => (
+                    <ProjectCard key={project.id} project={project} featured={false} />
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </>
+        ) : (
+          <p className="py-12 text-sm text-secondary">Belum ada proyek unggulan.</p>
+        )}
 
         <div className="mt-12 flex justify-end">
           <Link

@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, MessageSquare, FileText, LogOut } from "lucide-react";
+import { LayoutDashboard, MessageSquare, FolderGit2, LogOut } from "lucide-react";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { AdminSignOut } from "@/components/admin/AdminSignOut";
 
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Komentar", href: "/admin/comments", icon: MessageSquare },
-  { label: "Konten", href: "/admin/content", icon: FileText },
+  { label: "Proyek", href: "/admin/projects", icon: FolderGit2 },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

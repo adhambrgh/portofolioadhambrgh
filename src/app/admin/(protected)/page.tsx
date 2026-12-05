@@ -1,16 +1,7 @@
-import { Suspense } from "react";
-import { MessageSquare, Users, TrendingUp, CalendarDays, ArrowUpRight, ChevronRight } from "lucide-react";
+import { MessageSquare, Users, TrendingUp, ArrowUpRight, ChevronRight } from "lucide-react";
 import { format, subDays, startOfDay, eachDayOfInterval, parseISO } from "date-fns";
 import { getServerSupabase } from "@/lib/supabase/server";
-
-interface CommentRow {
-  id: string;
-  author: string;
-  text: string;
-  created_at: string | null;
-  parent_id: string | null;
-  likes: number;
-}
+import { formatProjectCategory } from "@/lib/utils";
 
 export default async function AdminDashboardPage() {
   const supabase = getServerSupabase();
@@ -23,6 +14,25 @@ export default async function AdminDashboardPage() {
   if (error) {
     return <div className="text-destructive">Gagal memuat: {error.message}</div>;
   }
+
+  const { data: projectRows } = await supabase
+    .from("projects")
+    .select("id, name, category, featured, views")
+    .order("views", { ascending: false });
+
+  const projectStats = (projectRows ?? []) as {
+    id: string;
+    name: string;
+    category: string;
+    featured: boolean;
+    views: number;
+  }[];
+  const totalProjects = projectStats.length;
+  const featuredCount = projectStats.filter((p) => p.featured).length;
+  const totalViews = projectStats.reduce((sum, p) => sum + (p.views ?? 0), 0);
+  const noViewsCount = projectStats.filter((p) => (p.views ?? 0) === 0).length;
+  const topProjects = projectStats.slice(0, 5);
+  const maxViews = topProjects[0]?.views ?? 0;
 
   const all = comments || [];
   const total = all.length;
@@ -212,6 +222,69 @@ export default async function AdminDashboardPage() {
               })()}
             </div>
           </div>
+        </Card>
+      </div>
+
+      {/* Statistik proyek */}
+      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <Card title="Proyek Terpopuler" subtitle="Diurutkan dari jumlah klik link proyek">
+          {topProjects.length > 0 ? (
+            <div className="space-y-3">
+              {topProjects.map((p, i) => (
+                <div key={p.id} className="flex items-center gap-3">
+                  <span className="w-5 shrink-0 text-right text-xs tabular-nums text-muted">{i + 1}.</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="truncate text-sm font-medium text-foreground">{p.name}</p>
+                      <span className="shrink-0 text-xs tabular-nums text-secondary">
+                        {p.views.toLocaleString()} klik
+                      </span>
+                    </div>
+                    <div className="mt-1 flex items-center gap-2">
+                      <div className="h-1 flex-1 bg-muted/25">
+                        <div
+                          className="h-full bg-accent"
+                          style={{ width: `${maxViews > 0 ? (p.views / maxViews) * 100 : 0}%` }}
+                        />
+                      </div>
+                      <span className="shrink-0 text-[11px] text-muted">
+                        {formatProjectCategory(p.category)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="py-4 text-center text-sm text-secondary">Belum ada data kunjungan.</p>
+          )}
+        </Card>
+
+        <Card title="Ringkasan Proyek" subtitle="Status konten proyek">
+          <dl className="space-y-3 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-secondary">Total proyek</dt>
+              <dd className="font-medium tabular-nums text-foreground">{totalProjects}</dd>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-secondary">Unggulan</dt>
+              <dd className="font-medium tabular-nums text-foreground">{featuredCount}</dd>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-secondary">Total klik</dt>
+              <dd className="font-medium tabular-nums text-foreground">{totalViews.toLocaleString()}</dd>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-secondary">Tanpa kunjungan</dt>
+              <dd className="font-medium tabular-nums text-foreground">{noViewsCount}</dd>
+            </div>
+          </dl>
+          <a
+            href="/admin/projects"
+            className="mt-5 flex items-center justify-center gap-1 border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-card-hover hover:text-accent focus-ring"
+          >
+            Kelola proyek <ChevronRight size={12} />
+          </a>
         </Card>
       </div>
     </div>

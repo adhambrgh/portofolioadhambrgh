@@ -19,4 +19,5 @@ export interface Project {
   image?: string;
   featured: boolean;
   order: number;
+  views: number;
 }

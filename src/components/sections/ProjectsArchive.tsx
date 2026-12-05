@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { allProjects } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TechTagList } from "@/components/ui/TechTag";
 import { formatProjectCategory, cn } from "@/lib/utils";
+import { trackProjectView } from "@/lib/track";
+import type { Project } from "@/types";
 
 const FILTERS = ["All", "Web", "Mobile", "Full Stack", "Experiment"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -36,14 +37,13 @@ const itemVariants = {
   },
 };
 
-export function ProjectsArchive() {
-  const reduced = useReducedMotion();
+export function ProjectsArchive({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
 
   const visible =
     filter === "All"
-      ? allProjects
-      : allProjects.filter((p) => p.category === categoryMap[filter]);
+      ? projects
+      : projects.filter((p) => p.category === categoryMap[filter]);
 
   return (
     <section className="section-padding pt-32 md:pt-36 bg-background">
@@ -152,6 +152,7 @@ export function ProjectsArchive() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackProjectView(project.id)}
                     className="flex items-center gap-1.5 font-sans text-sm font-medium text-secondary hover:text-accent transition-colors focus-ring"
                     aria-label={`View ${project.name} repository on GitHub`}
                   >
@@ -165,6 +166,7 @@ export function ProjectsArchive() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackProjectView(project.id)}
                       className="flex items-center gap-1.5 font-sans text-sm font-medium text-secondary hover:text-accent transition-colors focus-ring"
                       aria-label={`View ${project.name} live demo`}
                     >
