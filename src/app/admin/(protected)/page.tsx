@@ -174,39 +174,46 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Kalender aktivitas */}
-      <Card title="Kalender Aktivitas" subtitle="Intensitas komentar per hari">
-        <div className="grid gap-1 grid-cols-7">
-          {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => (
-            <div key={d} className="text-center text-[10px] font-medium text-muted py-1">{d}</div>
-          ))}
-          {(() => {
-            const firstDay = days[0].getDay();
-            const empty = Array(firstDay).fill(null);
-            return [...empty, ...chartData].map((d, i) =>
-              d ? (
-                <div
-                  key={d.date}
-                  className="aspect-square flex items-center justify-center text-[10px] font-medium rounded transition-colors cursor-default"
-                  style={{
-                    backgroundColor:
-                      d.count > 0
-                        ? "rgba(120, 134, 168, " +
-                          (0.15 + Math.min(d.count / maxCount, 1) * 0.6) +
-                          ")"
-                        : "transparent",
-                    color: d.count > 0 ? "#7886A8" : "#9E9D96",
-                  }}
-                  title={`${d.date}: ${d.count} komentar`}
-                >
-                  {format(parseISO(d.date), "d")}
+      <div className="w-fit">
+        <Card title="Kalender Aktivitas" subtitle="Intensitas komentar per hari">
+          <div className="w-fit rounded border border-border p-2">
+            <div className="grid w-fit auto-rows-6 gap-1.5 grid-cols-7">
+              {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => (
+                <div key={d} className="size-6 text-center text-[10px] font-medium leading-6 text-muted">
+                  {d}
                 </div>
-              ) : (
-                <div key={`empty-${i}`} className="aspect-square" />
-              )
-            );
-          })()}
-        </div>
-      </Card>
+              ))}
+              {(() => {
+                const empty: (typeof chartData)[number][] = Array.from({ length: days[0].getDay() });
+                return [...empty, ...chartData].map((d, i) =>
+                  d ? (
+                    <div
+                      key={d.date}
+                      className="size-6 flex items-center justify-center text-[10px] font-medium rounded bg-muted/40 transition-colors cursor-default"
+                      style={
+                        d.count > 0
+                          ? {
+                              backgroundColor:
+                                "rgba(120, 134, 168, " +
+                                (0.15 + Math.min(d.count / maxCount, 1) * 0.6) +
+                                ")",
+                              color: "#7886A8",
+                            }
+                          : { color: "#9E9D96" }
+                      }
+                      title={`${d.date}: ${d.count} komentar`}
+                    >
+                      {format(parseISO(d.date), "d")}
+                    </div>
+                  ) : (
+                    <div key={`empty-${i}`} className="size-6" />
+                  )
+                );
+              })()}
+            </div>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }
