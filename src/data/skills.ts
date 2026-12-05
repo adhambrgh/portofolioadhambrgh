@@ -81,11 +81,6 @@ export const techTags: TechTag[] = [  { name: "HTML5", category: "frontend" },
   { name: "Vercel", category: "tools" },
 ];
 
-export const getTechTagCategory = (name: string): TechTag["category"] | undefined => {
-  const tag = techTags.find((t) => t.name.toLowerCase() === name.toLowerCase());
-  return tag?.category;
-};
-
 /** Bar About. Nilai = jumlah teknologi per kategori, diskalakan ke 100 atas kategori terbanyak. */
 const maxSkillCount = Math.max(...skillCategories.map((c) => c.skills.length));
 /** Empat nada muted blue: satu keluarga warna, dari gelap ke terang. */

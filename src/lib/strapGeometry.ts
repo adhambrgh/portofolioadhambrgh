@@ -188,16 +188,6 @@ export function generateStrapPathsToMeet(
   };
 }
 
-/** Titik gantung kiri dalam ruang card (sudah dirotasi mengelilingi cardPivot). */
-export function getHangPoint(
-  side: "left" | "right",
-  angleRad: number,
-  config: Partial<StrapGeometryConfig> = {}
-): Point {
-  const cfg = { ...DEFAULT_STRAP_CONFIG, ...config };
-  return rotatePoint(side === "left" ? cfg.hangLeft : cfg.hangRight, angleRad, cfg.cardPivot);
-}
-
 export function generateStaticStrapPaths(
   config: Partial<StrapGeometryConfig> = {}
 ): StrapPaths {

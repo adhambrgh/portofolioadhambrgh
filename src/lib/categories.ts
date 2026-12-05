@@ -1,4 +1,3 @@
-import { getSupabase } from "@/lib/supabase";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 export interface CategoryRow {
@@ -59,15 +58,6 @@ export function toCategoryRow(input: CategoryInput) {
     color: input.color,
     sort_order: input.order,
   };
-}
-
-export async function listCategories(): Promise<ReturnType<typeof toCategory>[]> {
-  const { data, error } = await getSupabase()
-    .from("categories")
-    .select("*")
-    .order("sort_order", { ascending: true });
-  if (error) throw new Error(error.message);
-  return (data as CategoryRow[]).map(toCategory);
 }
 
 export async function listCategoriesAdmin(): Promise<ReturnType<typeof toCategory>[]> {
