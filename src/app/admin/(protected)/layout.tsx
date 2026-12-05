@@ -22,7 +22,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="flex min-h-screen bg-background">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card lg:flex">
         <Link href="/admin" className="flex items-center gap-3 px-6 pb-6 pt-8">
-          <span className="flex size-8 items-center justify-center bg-foreground text-background text-xs font-semibold">
+          <span className="font-['Georgia',serif] text-xl font-semibold leading-none tracking-tight text-accent" aria-hidden>
             AB
           </span>
           <span className="text-sm font-medium text-foreground">Admin</span>

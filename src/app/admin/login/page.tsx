@@ -56,7 +56,7 @@ function AdminLoginForm() {
 
       <div className="relative w-full max-w-md">
         <div className="mb-10 flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center bg-foreground text-background text-sm font-semibold">
+          <span className="font-['Georgia',serif] text-2xl font-semibold leading-none tracking-tight text-accent" aria-hidden>
             AB
           </span>
           <span className="text-sm font-medium tracking-wide text-foreground">
