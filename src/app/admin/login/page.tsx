@@ -4,7 +4,6 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LogIn, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
-import { isAdminEmail } from "@/lib/admin";
 
 export default function AdminLoginPage() {
   return (
@@ -41,15 +40,8 @@ function AdminLoginForm() {
       return;
     }
 
-    // Server (middleware + RLS) tetap penentu akhir; ini hanya umpan balik cepat.
-    const { data } = await supabase.auth.getUser();
-    if (!isAdminEmail(data.user?.email)) {
-      await supabase.auth.signOut();
-      setError("Akun ini tidak punya akses admin.");
-      setLoading(false);
-      return;
-    }
-
+    // Cek admin dilakukan di server (middleware): non-admin langsung
+    // dikembalikan ke sini dengan ?error=forbidden.
     router.replace(next.startsWith("/admin") ? next : "/admin");
     router.refresh();
   };

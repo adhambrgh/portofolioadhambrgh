@@ -20,7 +20,6 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <span className="section-label">HELLO, I&apos;M ADHAM</span>
               <span className="h-px flex-1 bg-border" aria-hidden="true" />
             </motion.div>
 

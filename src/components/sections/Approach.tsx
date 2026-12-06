@@ -89,7 +89,7 @@ export function Approach() {
   return (
     <section
       id="approach"
-      className="section-padding bg-background"
+      className="section-padding bg-card"
       aria-labelledby="approach-heading"
     >
       <div className="container-wide">

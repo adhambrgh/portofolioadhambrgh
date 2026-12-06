@@ -26,9 +26,6 @@ export function SectionHeader({
   const baseId = id ?? label.toLowerCase().replace(/\s+/g, "-");
   return (
     <header className={cn("mb-12 md:mb-16", className)} aria-labelledby={`${baseId}-heading`}>
-      <p id={`${baseId}-label`} className={cn("section-label mb-4", labelClassName)}>
-        {label}
-      </p>
       <h2 id={`${baseId}-heading`} className={cn("section-heading text-balance", headingClassName)}>
         {heading}
       </h2>

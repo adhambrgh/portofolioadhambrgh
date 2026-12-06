@@ -71,10 +71,6 @@ export function Contact() {
         >
           {/* kiri: pernyataan editorial */}
           <div className="lg:col-span-7">
-            <motion.p variants={item} className="section-label">
-              GET IN TOUCH
-            </motion.p>
-
             <motion.h2
               variants={item}
               id="contact-heading"

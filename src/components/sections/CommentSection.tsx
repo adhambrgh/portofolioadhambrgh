@@ -110,7 +110,7 @@ export function CommentSection() {
     comments.filter((c) => c.parent_id === id).sort((a, b) => a.created_at.localeCompare(b.created_at));
 
   return (
-    <section id="comments" className="section-padding bg-background" aria-labelledby="comments-heading">
+    <section id="comments" className="section-padding bg-card" aria-labelledby="comments-heading">
       <div className="container-wide">
         <SectionHeader
           label="KOMENTAR"
