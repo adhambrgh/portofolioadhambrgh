@@ -29,7 +29,7 @@ export const DEFAULT_STRAP_CONFIG: StrapGeometryConfig = {
   width: 16,
 };
 
-export function rotatePoint(p: Point, angleRad: number, pivot: Point): Point {
+function rotatePoint(p: Point, angleRad: number, pivot: Point): Point {
   const cos = Math.cos(angleRad);
   const sin = Math.sin(angleRad);
   const dx = p.x - pivot.x;
@@ -40,7 +40,7 @@ export function rotatePoint(p: Point, angleRad: number, pivot: Point): Point {
   };
 }
 
-export function getMeetPoint(
+function getMeetPoint(
   angleRad: number,
   config: Partial<StrapGeometryConfig> = {}
 ): Point {
@@ -95,7 +95,7 @@ const f = (v: number) => v.toFixed(2);
  * Outline pita: sisi luar (kanan) dari atas ke bawah, lalu sisi dalam (kiri) balik ke atas.
  * Ujung bawah menyempit jadi runcing (bertemu di clip), ujung atas dipotong rata.
  */
-export function tapePath(
+function tapePath(
   hang: Point,
   end: Point,
   chainLen: number,
@@ -150,7 +150,7 @@ export function tapeBand(
  * Garis tengah pita dari fraksi t0 ke t1 sebagai path terbuka — dipakai <textPath>
  * supaya huruf mengikuti lengkung pita, bukan sekadar miring di satu titik.
  */
-export function tapeMidCurve(
+function tapeMidCurve(
   hang: Point,
   end: Point,
   chainLen: number,
@@ -169,7 +169,7 @@ export function tapeMidCurve(
   return `M${pts.join(" L")}`;
 }
 
-export function generateStrapPaths(
+function generateStrapPaths(
   strapLag: number,
   config: Partial<StrapGeometryConfig> = {}
 ): StrapPaths {

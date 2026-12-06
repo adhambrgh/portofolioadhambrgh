@@ -1,8 +1,3 @@
-export interface TechTag {
-  name: string;
-  category: "frontend" | "backend" | "mobile" | "database" | "tools";
-}
-
 export interface SkillCategory {
   category: string;
   skills: string[];

@@ -1,4 +1,4 @@
-import type { SkillCategory, TechTag } from "@/types";
+import type { SkillCategory } from "@/types";
 
 export const skillCategories: SkillCategory[] = [
   {
@@ -53,32 +53,6 @@ export const skillCategories: SkillCategory[] = [
       "Linux",
     ],
   },
-];
-
-export const techTags: TechTag[] = [  { name: "HTML5", category: "frontend" },
-  { name: "CSS3", category: "frontend" },
-  { name: "JavaScript", category: "frontend" },
-  { name: "TypeScript", category: "frontend" },
-  { name: "React", category: "frontend" },
-  { name: "Next.js", category: "frontend" },
-  { name: "Tailwind CSS", category: "frontend" },
-  { name: "Framer Motion", category: "frontend" },
-  { name: "PHP", category: "backend" },
-  { name: "Laravel", category: "backend" },
-  { name: "Node.js", category: "backend" },
-  { name: "Express.js", category: "backend" },
-  { name: "Flutter", category: "mobile" },
-  { name: "Dart", category: "mobile" },
-  { name: "React Native", category: "mobile" },
-  { name: "Expo", category: "mobile" },
-  { name: "PostgreSQL", category: "database" },
-  { name: "MySQL", category: "database" },
-  { name: "Firebase", category: "database" },
-  { name: "Supabase", category: "database" },
-  { name: "Git", category: "tools" },
-  { name: "GitHub", category: "tools" },
-  { name: "Docker", category: "tools" },
-  { name: "Vercel", category: "tools" },
 ];
 
 /** Bar About. Nilai = jumlah teknologi per kategori, diskalakan ke 100 atas kategori terbanyak. */

@@ -56,7 +56,6 @@ export function LanyardRig({
   name: string;
   role: string;
   prefersReducedMotion: boolean;
-  onTap?: () => void;
   className?: string;
 }) {
   const lanyard = useLanyardDrag(

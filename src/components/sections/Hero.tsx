@@ -119,7 +119,7 @@ export function Hero() {
                 overflow-visible: kartu yang ditarik keluar kolom tidak boleh terpotong */}
             <div className="h-auto lg:h-[105svh] overflow-visible">
               <div className="max-w-md mx-auto lg:max-w-md pt-8 lg:-mt-20">
-                <ImagePlaceholder type="nametag" name="Adham Baarigh" role="Software Engineer" className="rounded-none" />
+                <ImagePlaceholder name="Adham Baarigh" role="Software Engineer" className="rounded-none" />
               </div>
             </div>
           </motion.div>

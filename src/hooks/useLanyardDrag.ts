@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 
-export interface LanyardConfig {
+interface LanyardConfig {
   stiffness: number;
   damping: number;
   mass: number;
@@ -12,7 +12,7 @@ export interface LanyardConfig {
   idleSway: number;
 }
 
-export interface LanyardReturn {
+interface LanyardReturn {
   x: number;
   y: number;
   rotation: number;
@@ -20,7 +20,6 @@ export interface LanyardReturn {
   setDragging: (dragging: boolean) => void;
   dragTo: (dx: number, dy: number) => void;
   impulse: (vx: number) => void;
-  stop: () => void;
 }
 
 const DEFAULT_CONFIG: LanyardConfig = {
@@ -159,12 +158,6 @@ export function useLanyardDrag(
     [startRaf]
   );
 
-  const stop = useCallback(() => {
-    stopRaf();
-    apply({ x: 0, y: 0 });
-    velRef.current = { x: 0, y: 0 };
-  }, [stopRaf, apply]);
-
   useEffect(() => {
     return () => {
       // wajib null: StrictMode unmount/remount, ref stale bikin startRaf menolak jalan
@@ -189,6 +182,5 @@ export function useLanyardDrag(
     setDragging,
     dragTo,
     impulse,
-    stop,
   };
 }

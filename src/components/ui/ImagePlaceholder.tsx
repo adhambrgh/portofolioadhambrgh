@@ -1,11 +1,10 @@
 "use client";
 
-import { type ImgHTMLAttributes } from "react";
-import { cn, getInitials } from "@/lib/utils";
+import { type HTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
 import { NametagBadge } from "./NametagBadge";
 
-interface ImagePlaceholderProps extends ImgHTMLAttributes<HTMLDivElement> {
-  type: "portrait" | "nametag";
+interface ImagePlaceholderProps extends HTMLAttributes<HTMLDivElement> {
   name?: string;
   role?: string;
   className?: string;
@@ -13,40 +12,16 @@ interface ImagePlaceholderProps extends ImgHTMLAttributes<HTMLDivElement> {
 }
 
 export function ImagePlaceholder({
-  type,
   name,
   role,
   className,
-  aspectRatio = type === "portrait" ? "aspect-[3/4]" : "aspect-[15/59]",
+  aspectRatio = "aspect-[15/59]",
   ...props
 }: ImagePlaceholderProps) {
-  const initials = name ? getInitials(name) : "AB";
-
-  if (type === "nametag") {
-    // tanpa sticky: peran menempel dipegang LanyardRig (fixed) yang mengukur kotak ini tiap scroll
-    return (
-      <div className={cn("flex flex-col items-center", aspectRatio, className)} {...props}>
-        <NametagBadge name={name} role={role} className="h-full w-full" />
-      </div>
-    );
-  }
-
+  // tanpa sticky: peran menempel dipegang LanyardRig (fixed) yang mengukur kotak ini tiap scroll
   return (
-    <div
-      className={cn(
-        "relative bg-accent-light flex items-center justify-center overflow-hidden",
-        aspectRatio,
-        className
-      )}
-      {...props}
-    >
-      <span
-        className="font-serif text-5xl font-medium text-accent select-none"
-        aria-hidden="true"
-      >
-        {initials}
-      </span>
-      <div className="absolute inset-0 bg-gradient-to-t from-accent/20 to-transparent" aria-hidden="true" />
+    <div className={cn("flex flex-col items-center", aspectRatio, className)} {...props}>
+      <NametagBadge name={name} role={role} className="h-full w-full" />
     </div>
   );
 }
