@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { Trophy, X } from "lucide-react";
+import { Trophy, X, ExternalLink } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
 import type { toAward } from "@/lib/awards";
@@ -93,9 +93,9 @@ export function Awards({ awards }: { awards: Award[] }) {
                       <Image
                         src={award.imageUrl}
                         alt={`Badge ${award.title}`}
-                        width={320}
-                        height={240}
-                        className="h-48 w-auto object-contain"
+                        width={640}
+                        height={480}
+                        className="h-72 w-auto object-contain md:h-80"
                         unoptimized
                       />
                     </button>
@@ -124,13 +124,22 @@ export function Awards({ awards }: { awards: Award[] }) {
           >
             <X size={20} strokeWidth={1.75} />
           </button>
-          <div onClick={(e) => e.stopPropagation()} className="max-h-[85vh] max-w-[90vw]">
+          <a
+            href={active.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="absolute left-4 top-4 flex items-center gap-2 border border-background/30 bg-background/10 px-3 py-2 text-sm text-background hover:bg-background/20 focus-ring"
+          >
+            <ExternalLink size={16} strokeWidth={1.75} /> Buka gambar penuh
+          </a>
+          <div onClick={(e) => e.stopPropagation()} className="max-h-[92vh] max-w-[95vw]">
             <Image
               src={active.src}
               alt={active.alt}
-              width={1200}
-              height={900}
-              className="max-h-[85vh] w-auto object-contain"
+              width={1600}
+              height={1200}
+              className="max-h-[92vh] w-auto object-contain"
               unoptimized
             />
           </div>
