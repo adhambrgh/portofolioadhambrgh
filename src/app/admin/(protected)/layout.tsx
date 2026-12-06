@@ -10,7 +10,7 @@ const navItems = [
   { label: "Hero", href: "/admin/hero", icon: Sparkles },
   { label: "Tentang", href: "/admin/about", icon: User },
   { label: "Keahlian", href: "/admin/skills", icon: Gauge },
-  { label: "Heading", href: "/admin/headings", icon: Type },
+  { label: "List", href: "/admin/headings", icon: Type },
   { label: "Komentar", href: "/admin/comments", icon: MessageSquare },
   { label: "Proyek", href: "/admin/projects", icon: FolderGit2 },
   { label: "Kategori", href: "/admin/categories", icon: FolderOpen },
