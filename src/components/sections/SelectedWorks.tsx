@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card, CardContent, CardFooter } from "@/components/ui/Card";
 import { TechTagList } from "@/components/ui/TechTag";
@@ -39,6 +40,23 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
         className={cn("flex h-full flex-col", featured ? "p-8 md:p-10" : "p-6")}
       >
         <CardContent className={cn("flex flex-1 flex-col px-0 pt-0", featured ? "pb-0" : "pb-0")}>
+          {project.image && (
+            <div
+              className={cn(
+                "relative mb-6 aspect-video overflow-hidden bg-muted",
+                featured ? "-mx-8 -mt-8 md:-mx-10 md:-mt-10" : "-mx-6 -mt-6"
+              )}
+            >
+              <Image
+                src={project.image}
+                alt={`${project.name} thumbnail`}
+                fill
+                className="object-cover transition-transform duration-500 hover:scale-105"
+                sizes={featured ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 42vw"}
+              />
+            </div>
+          )}
+
           {/* nomor editorial: kecil, tenang, dekoratif */}
           <span aria-hidden="true" className="font-sans text-xs tabular-nums text-secondary">
             {no}
