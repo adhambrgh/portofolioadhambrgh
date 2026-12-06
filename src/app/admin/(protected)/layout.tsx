@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LayoutDashboard, MessageSquare, FolderGit2, FolderOpen, LogOut } from "lucide-react";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { isAdminEmail } from "@/lib/admin";
 import { AdminSignOut } from "@/components/admin/AdminSignOut";
 
 const navItems = [
@@ -18,6 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/admin/login");
+  if (!isAdminEmail(user.email)) redirect("/admin/login?error=forbidden");
 
   return (
     <div className="flex min-h-screen bg-background">

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { isAdminEmail } from "@/lib/admin";
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -38,7 +39,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (user && isLogin) {
+  // Login sah tapi bukan admin: jangan beri akses UI admin.
+  if (user && !isLogin && !isAdminEmail(user.email)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin/login";
+    url.searchParams.set("error", "forbidden");
+    return NextResponse.redirect(url);
+  }
+
+  // Hanya admin yang sudah login yang dipindah dari halaman login. Non-admin
+  // tetap di halaman login agar bisa keluar; kalau dipindah, redirect bolak-balik.
+  if (user && isLogin && isAdminEmail(user.email)) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin";
     url.search = "";

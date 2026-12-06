@@ -12,6 +12,12 @@ create table if not exists public.categories (
 
 alter table public.categories enable row level security;
 
+-- `drop policy if exists` supaya migrasi aman dijalankan ulang.
+drop policy if exists "categories_public_read" on public.categories;
+drop policy if exists "categories_admin_insert" on public.categories;
+drop policy if exists "categories_admin_update" on public.categories;
+drop policy if exists "categories_admin_delete" on public.categories;
+
 create policy "categories_public_read" on public.categories
   for select using (true);
 
@@ -37,6 +43,9 @@ on conflict (slug) do nothing;
 -- Dijalankan setelah categories exist; hapus check constraint lama.
 alter table public.projects
   drop constraint if exists projects_category_check;
+
+alter table public.projects
+  drop constraint if exists projects_category_fkey;
 
 alter table public.projects
   add constraint projects_category_fkey
