@@ -128,7 +128,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
   );
 }
 
-export function SelectedWorks({ projects }: { projects: Project[] }) {
+export function SelectedWorks({ projects, heading }: { projects: Project[]; heading: string }) {
   const [lead, ...rest] = projects;
 
   return (
@@ -141,7 +141,7 @@ export function SelectedWorks({ projects }: { projects: Project[] }) {
         <SectionHeader
           label="SELECTED WORK"
           id="selected-works"
-          heading="Some things I&apos;ve built."
+          heading={heading}
         />
 
         {lead ? (

@@ -7,18 +7,29 @@ import { Contact } from "@/components/sections/Contact";
 import { CommentSection } from "@/components/sections/CommentSection";
 import { listFeaturedProjects } from "@/lib/projects";
 import { listAwards } from "@/lib/awards";
+import { getHero } from "@/lib/hero";
+import { getAbout } from "@/lib/about";
+import { listSkills } from "@/lib/skills";
+import { getHeading } from "@/lib/headings";
 
 // Proyek dibaca dari Supabase tiap request supaya perubahan admin langsung tampil.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [featured, awards] = await Promise.all([listFeaturedProjects(), listAwards()]);
+  const [featured, awards, hero, about, skills, worksHeading] = await Promise.all([
+    listFeaturedProjects(),
+    listAwards(),
+    getHero(),
+    getAbout(),
+    listSkills(),
+    getHeading("selected_works"),
+  ]);
 
   return (
     <>
-      <Hero />
-      <SelectedWorks projects={featured} />
-      <About />
+      <Hero hero={hero} />
+      <SelectedWorks projects={featured} heading={worksHeading?.heading ?? "Some things I've built."} />
+      <About about={about} skills={skills} />
       <Awards awards={awards} />
       <Approach />
       <Contact />

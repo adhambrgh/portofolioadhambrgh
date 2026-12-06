@@ -3,8 +3,12 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import type { HeroInput } from "@/lib/hero";
 
-export function Hero() {
+export function Hero({ hero }: { hero: HeroInput }) {
+  const headingWords = hero.heading.trim().split(" ");
+  const headingLast = headingWords.length > 1 ? headingWords.pop()! : null;
+  const headingLead = headingWords.join(" ");
   // grid = stretch: kolom kanan harus setinggi section, satu-satunya induk sticky di rantai badge
   return (
     <section
@@ -30,8 +34,8 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
             >
-              Building digital experiences with{" "}
-              <em className="italic text-accent">purpose.</em>
+              {headingLead}{headingLast ? " " : ""}
+              {headingLast && <em className="italic text-accent">{headingLast}</em>}
             </motion.h1>
 
             <motion.p
@@ -40,15 +44,15 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
             >
-              I&apos;m a Full Stack Web & Flutter Developer who enjoys turning ideas into thoughtful, functional, and user-friendly digital products.
+              {hero.subheading}
             </motion.p>
 
             {/* meta spec: label/value, mengisi data pemilik badge di kolom kanan */}
             <dl className="mt-10 border-t border-border pt-6 grid gap-y-3">
               {[
-                { label: "ROLE", value: "Full Stack / Flutter" },
-                { label: "BASE", value: "Indonesia" },
-                { label: "STATUS", value: "Open to work", dot: true },
+                { label: hero.roleLabel, value: hero.roleValue },
+                { label: hero.baseLabel, value: hero.baseValue },
+                { label: hero.statusLabel, value: hero.statusValue, dot: true },
               ].map((row, i) => (
                 <motion.div
                   key={row.label}
@@ -81,16 +85,16 @@ export function Hero() {
               transition={{ duration: 0.5, ease: "easeOut", delay: 0.55 }}
             >
               <Link
-                href="#selected-works"
+                href={hero.ctaPrimaryHref}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold bg-foreground text-background hover:opacity-90 active:opacity-80 transition-colors focus-ring rounded-none"
               >
-                Explore My Work
+                {hero.ctaPrimaryLabel}
               </Link>
               <Link
-                href="#contact"
+                href={hero.ctaSecondaryHref}
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium bg-transparent text-foreground border border-border hover:bg-card-hover hover:border-border-hover transition-colors focus-ring rounded-none"
               >
-                Get in Touch
+                {hero.ctaSecondaryLabel}
               </Link>
             </motion.div>
           </div>
