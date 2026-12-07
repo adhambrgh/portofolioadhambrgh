@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, MessageSquare, FolderGit2, FolderOpen, Trophy, Sparkles, User, Gauge, Type } from "lucide-react";
+import { LayoutDashboard, MessageSquare, FolderGit2, FolderOpen, Trophy, Sparkles, User, Gauge, Type, Route, Mail } from "lucide-react";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/admin";
 import { AdminSignOut } from "@/components/admin/AdminSignOut";
@@ -10,7 +10,10 @@ const navItems = [
   { label: "Hero", href: "/admin/hero", icon: Sparkles },
   { label: "Tentang", href: "/admin/about", icon: User },
   { label: "Keahlian", href: "/admin/skills", icon: Gauge },
+  { label: "Pendekatan", href: "/admin/approach", icon: Route },
+  { label: "Kontak", href: "/admin/contact", icon: Mail },
   { label: "List", href: "/admin/headings", icon: Type },
+  { label: "Judul Penghargaan", href: "/admin/awards-heading", icon: Type },
   { label: "Komentar", href: "/admin/comments", icon: MessageSquare },
   { label: "Proyek", href: "/admin/projects", icon: FolderGit2 },
   { label: "Kategori", href: "/admin/categories", icon: FolderOpen },

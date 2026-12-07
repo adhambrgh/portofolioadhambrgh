@@ -10,7 +10,7 @@ import type { toAward } from "@/lib/awards";
 
 type Award = ReturnType<typeof toAward>;
 
-export function Awards({ awards }: { awards: Award[] }) {
+export function Awards({ awards, heading }: { awards: Award[]; heading: string }) {
   const reduced = useReducedMotion();
   const [active, setActive] = useState<{ src: string; alt: string } | null>(null);
 
@@ -38,7 +38,7 @@ export function Awards({ awards }: { awards: Award[] }) {
   return (
     <section id="awards" className="section-padding bg-background" aria-labelledby="awards-heading">
       <div className="container-wide">
-        <SectionHeader label="AWARDS" id="awards" heading="Recognition along the way." />
+        <SectionHeader label="AWARDS" id="awards" heading={heading} />
 
         <ol className="relative space-y-10 md:space-y-0" aria-label="Penghargaan">
           {/* garis timeline vertikal */}
